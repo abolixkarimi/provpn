@@ -1,25 +1,151 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><title>خرید سرویس | PROVPN</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171717">
+<title>خرید سرویس | PROVPN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131f32;--muted:#9aabc2;--text:#f4f7fb}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#17375a 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;padding:20px 14px 32px}
-.wrap{max-width:620px;margin:auto}.head{display:flex;align-items:center;gap:12px;margin:6px 2px 20px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#16c784,#087f65);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 25px #0ab98133}.head h1{font-size:21px;margin:0}.head p{font-size:12px;color:var(--muted);margin:5px 0 0}.section{display:flex;align-items:center;gap:8px;margin:22px 2px 11px;font-size:15px;font-weight:bold}.section small{font-size:11px;color:var(--muted);font-weight:normal;margin-right:auto}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pack{border:1px solid #ffffff12;border-radius:17px;padding:14px 10px;text-align:right;color:white;min-height:100px;cursor:pointer;position:relative;overflow:hidden;transition:transform .12s,border-color .12s}.pack:active{transform:scale(.97)}.pack .name{font-weight:bold;font-size:14px}.pack .price{font-size:12px;margin-top:12px;opacity:.95}.pack .tag{font-size:10px;display:inline-block;margin-top:7px;padding:4px 7px;border-radius:20px;background:#0002}.volume{background:linear-gradient(140deg,#087d55,#10b981)}.period{background:linear-gradient(140deg,#164da1,#287de0)}.year{background:linear-gradient(140deg,#a52d45,#e34e63)}.pack.selected{outline:2px solid #fff;outline-offset:2px}.note{margin-top:20px;padding:13px;border:1px solid #ffffff12;background:#ffffff08;border-radius:14px;color:#b9c7d8;font-size:11px;line-height:2}.foot{margin-top:18px;text-align:center;color:#71839c;font-size:10px}
-</style></head>
-<body><main class="wrap">
-<header class="head"><div class="logo">🚀</div><div><h1>خرید سرویس PROVPN</h1><p>سرویس مناسب خودت رو انتخاب کن</p></div></header>
-<div class="section">📦 بسته‌های حجمی <small>پرداخت یک‌باره</small></div><div class="grid" id="volumes"></div>
-<div class="section">♾️ اشتراک‌های نامحدود <small>دوره‌ای</small></div><div class="grid" id="periods"></div>
-<div class="note">🔒 بعد از انتخاب بسته، سفارش در ربات ثبت می‌شود و اطلاعات پرداخت برایت ارسال خواهد شد.<br>ℹ️ عنوان «نامحدود» نام بسته است؛ سهمیه فنی هر ماه طبق شرایط سرویس محاسبه می‌شود.</div>
-<div class="foot">PROVPN • اتصال امن و آسان</div>
-</main><script>
-const tg=window.Telegram?.WebApp; tg?.ready(); tg?.expand();
-const pricePerGb=12000, monthlyGb=150;
-const money=n=>n.toLocaleString('en-US')+' تومان';
-function addPack(parent,cls,name,price,tag,payload){const b=document.createElement('button');b.className='pack '+cls;b.type='button';b.innerHTML=`<div class="name">${name}</div><div class="tag">${tag}</div><div class="price">${money(price)}</div>`;b.addEventListener('click',()=>{if(!tg?.initData){alert('این صفحه را از داخل ربات تلگرام باز کن.');return;}tg.sendData(JSON.stringify(payload));});parent.appendChild(b)}
-const v=document.getElementById('volumes');for(let n=10;n<=100;n+=10)addPack(v,'volume',`📦 ${n} گیگ`,n*pricePerGb,'بسته حجمی',{type:'volume',value:n});
-const p=document.getElementById('periods');[1,2,3,6,12].forEach(m=>addPack(p,m===12?'year':'period',`♾️ ${m} ماهه نامحدود`,m*monthlyGb*pricePerGb,m===12?'اشتراک سالانه':'اشتراک دوره‌ای',{type:'period',value:m}));
-</script></body></html>
+:root{
+  --bg:#171717; --panel:#282828; --text:#fff; --muted:#d6d6d6;
+  --green1:#168b24; --green2:#27b832;
+  --blue1:#205aa8; --blue2:#347bd1;
+  --red1:#a52c28; --red2:#c7473d;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0; min-height:100vh; padding:16px 12px 30px;
+  color:var(--text); background:
+  radial-gradient(ellipse at 50% 0%,#3a3430 0,transparent 52%),
+  linear-gradient(160deg,#222 0%,#101010 100%);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
+}
+.wrap{width:100%;max-width:620px;margin:0 auto}
+.top{
+  padding:15px 16px;margin:0 0 16px;border-radius:20px;
+  background:linear-gradient(135deg,#3b3937,#222);
+  border:1px solid #ffffff20;box-shadow:0 5px 18px #0005;text-align:center
+}
+h1{font-size:21px;line-height:1.5;margin:0;font-weight:800}
+.subtitle{font-size:13px;color:#d0d0d0;margin-top:3px}
+.section-title{
+  margin:18px 2px 9px;padding:12px 14px;border-radius:14px;
+  background:#302d2b;color:#fff;font-size:17px;font-weight:800;
+  box-shadow:0 3px 10px #0004
+}
+.labels,.pack-row{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.labels{margin-bottom:4px}
+.labels div{
+  padding:9px 5px;text-align:center;border-radius:12px;
+  background:#55504b;color:#fff;font-size:14px;font-weight:800
+}
+.pack-row{margin-bottom:4px}
+.cell{
+  min-width:0;min-height:57px;border:0;border-radius:11px;
+  color:#fff;font:800 16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:9px 6px;cursor:pointer;box-shadow:inset 0 1px #ffffff20,0 2px 4px #0003;
+  transition:filter .12s,transform .12s
+}
+.cell:active{transform:scale(.985);filter:brightness(1.13)}
+.cell.price{direction:rtl;font-variant-numeric:tabular-nums}
+.volume{background:linear-gradient(135deg,var(--green1),var(--green2))}
+.period{background:linear-gradient(135deg,var(--blue1),var(--blue2))}
+.year{background:linear-gradient(135deg,var(--red1),var(--red2))}
+.note{
+  margin-top:17px;padding:13px 14px;border-radius:13px;
+  background:#292929;border:1px solid #ffffff18;
+  color:#e4e4e4;font-size:12px;line-height:2
+}
+.back{
+  display:block;width:100%;margin-top:13px;padding:13px;border:0;border-radius:13px;
+  background:#282323;color:white;font:700 15px inherit;cursor:pointer
+}
+@media(min-width:520px){
+  body{padding-top:24px}.cell{min-height:62px;font-size:18px}
+  .section-title{font-size:19px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <h1>🚀 خرید سرویس PROVPN</h1>
+    <div class="subtitle">سرویس مناسب خودت رو انتخاب کن</div>
+  </header>
+
+  <div class="section-title">📦 انتخاب نوع محصول</div>
+  <div class="labels"><div>مبلغ 💲</div><div>محصول 🛍️</div></div>
+
+  <div class="section-title">📦 بسته‌های حجمی</div>
+  <div id="volumes"></div>
+
+  <div class="section-title">♾️ اشتراک‌های دوره‌ای</div>
+  <div id="periods"></div>
+
+  <div class="note">
+    🔒 بعد از انتخاب بسته، سفارش در ربات ثبت می‌شود و اطلاعات پرداخت برایت ارسال خواهد شد.<br>
+    ℹ️ اشتراک دوره‌ای دارای سهمیه فنی ۱۵۰ گیگابایت در هر ماه است.
+  </div>
+  <button class="back" type="button" id="back">🏠 بازگشت به منوی اصلی</button>
+</main>
+<script>
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+
+const pricePerGb = 12000;
+const monthlyGb = 150;
+const money = n => n.toLocaleString('en-US') + ' تومان';
+
+function sendOrder(payload){
+  if(!tg?.initData){
+    alert('این صفحه را از داخل ربات تلگرام باز کن.');
+    return;
+  }
+  tg.sendData(JSON.stringify(payload));
+}
+
+function addPack(parent, cls, label, price, payload){
+  const row = document.createElement('div');
+  row.className = 'pack-row';
+
+  const priceButton = document.createElement('button');
+  priceButton.type = 'button';
+  priceButton.className = `cell price ${cls}`;
+  priceButton.textContent = money(price);
+
+  const nameButton = document.createElement('button');
+  nameButton.type = 'button';
+  nameButton.className = `cell ${cls}`;
+  nameButton.textContent = label;
+
+  priceButton.addEventListener('click', () => sendOrder(payload));
+  nameButton.addEventListener('click', () => sendOrder(payload));
+  row.append(priceButton, nameButton);
+  parent.appendChild(row);
+}
+
+const volumes = document.getElementById('volumes');
+for(let gb=10; gb<=100; gb+=10){
+  addPack(volumes,'volume',`📦 ${gb} گیگ`,gb*pricePerGb,{type:'volume',value:gb});
+}
+
+const periods = document.getElementById('periods');
+[1,2,3,6,12].forEach(months=>{
+  addPack(periods,months===12?'year':'period',
+    `♾️ ${months} ماهه نامحدود`,
+    months*monthlyGb*pricePerGb,
+    {type:'period',value:months}
+  );
+});
+
+document.getElementById('back').addEventListener('click',()=>{
+  if(tg?.close) tg.close();
+  else history.back();
+});
+</script>
+</body>
+</html>
